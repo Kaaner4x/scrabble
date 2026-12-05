@@ -1,56 +1,76 @@
-# Scrabble 🔠
+# Scrabble
 
-A simple yet effective C console application that calculates Scrabble scores for two players and determines the winner based on standard Scrabble letter values.
+A lightweight C console application that calculates Scrabble word scores for two players and determines the winner using standard English Scrabble letter values.
 
-## 📖 What is Scrabble?
+## Features
 
-**Scrabble** is a classic word game where players score points by forming words. In this program, each letter of the alphabet is assigned a specific point value based on its rarity in the English language (e.g., 'A' is worth 1 point, while 'Z' is worth 10 points). 
+- **Standard Scrabble Scoring**: Evaluates words using official English letter point values (A–Z).
+- **Case-Insensitive & Noise-Tolerant**: Treats uppercase and lowercase letters equally while ignoring numbers, spaces, punctuation, and non-ASCII characters.
+- **Safe Input Handling**: Uses bounded input reading (`fgets`) to prevent buffer overflows and safely handle unexpected EOF or overly long lines.
+- **Clear Score Breakdown**: Displays each player's calculated score before announcing the winner or a tie.
 
-The scoring algorithm works as follows:
-1. It reads a word inputted by each player.
-2. It iterates through each letter of the word.
-3. It checks if the character is an alphabetical letter (ignoring numbers and punctuation).
-4. It maps the letter to its corresponding point value and adds it to the player's total score.
+## Letter Point Values
 
-## 🎯 Project Purpose
+| Points | Letters |
+| :---: | :--- |
+| **1** | A, E, I, L, N, O, R, S, T, U |
+| **2** | D, G |
+| **3** | B, C, M, P |
+| **4** | F, H, V, W, Y |
+| **5** | K |
+| **8** | J, X |
+| **10** | Q, Z |
 
-The main objective of this project is to implement a basic scoring mechanism for the **Scrabble** game in C. 
+## Project Structure
 
-When users input their words, the application:
-1. **Calculates** the score for Player 1 and Player 2 according to Scrabble rules.
-2. **Compares** the scores to identify the winner or declares a tie if both scores are equal.
+```text
+scrabble/
+├── src/
+│   └── scrabble.c    # Core game logic and scoring implementation
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-## 🚀 How to Run
-
-Follow these steps to run the application on your local machine:
+## Getting Started
 
 ### Prerequisites
-- A C compiler (such as `gcc`) must be installed on your system.
 
-### Steps
-1. **Clone the repository** (or download the source code):
+- A C11-compatible compiler such as `gcc` or `clang`.
+
+### Build & Run
+
+1. **Clone the repository**:
    ```bash
    git clone https://github.com/Kaaner4x/scrabble.git
+   cd scrabble
    ```
-2. **Navigate to the project directory**:
+
+2. **Compile the application**:
    ```bash
-   cd Scrabble
+   gcc -Wall -Wextra -std=c11 src/scrabble.c -o scrabble
    ```
-3. **Compile the application**:
-   ```bash
-   gcc scrabble.c -o scrabble
-   ```
-4. **Run the application**:
-   - On Windows:
+
+3. **Run the application**:
+   - **Windows**:
      ```cmd
      .\scrabble.exe
      ```
-   - On Linux/macOS:
+   - **Linux / macOS**:
      ```bash
      ./scrabble
      ```
-5. **Usage**: The console will prompt you to enter a word for Player 1 and Player 2. Type the words and press "Enter" to see the results.
 
-## 📄 License
+## Example Usage
+
+```text
+Player 1: Question?
+Player 2: Quiz!
+Player 1 score: 17
+Player 2 score: 22
+Player 2 wins!
+```
+
+## License
 
 This project is licensed under the [MIT License](LICENSE). See the `LICENSE` file for details.

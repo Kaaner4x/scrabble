@@ -426,3 +426,9 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Compiled C binaries and object files
+*.o
+*.out
+*.exe
+scrabble
